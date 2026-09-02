@@ -34,7 +34,7 @@ $$
 
 the z-transform reduces to the Fourier transform for values of z on the unit circle
 
-![Figure_1](assets/Ch_7_figure_1.png)
+![Figure_1](../assets/Ch_7_figure_1.png)
 
 ### The Relationship of Laplace Transform and z-Transform
 
@@ -67,7 +67,7 @@ $$
 
 where $\omega_s$ is the sampling frequency
 
-![Figure_2](assets/Ch_7_figure_2.png)
+![Figure_2](../assets/Ch_7_figure_2.png)
 
 $$
 \sigma = 0 \longleftrightarrow r = 1\\[2ex]
@@ -135,7 +135,7 @@ Let $e^{j\omega}-z_r = A-r e^{j\psi_r}$, $e^{j\omega}-p_k=B_ke^{j\theta_k}$
 - Magnitude Response: $|H(e^{j\omega})|=\frac{\prod_{r=1}^M{A_r}}{\prod_{k=1}^N{B_k}}$
 - Phase Response: $\phi(\omega） = \sum_{r=1}^{M}{}\psi_r-\sum_{k=1}^N{\theta_k}$
 
-<div align = center><img height = 400 width = 450 src = "./assets/Ch_7_figure_3.png"></div>
+<div align = center><img height = 400 width = 450 src = "../assets/Ch_7_figure_3.png"></div>
 
 ## 7.5 Properties of the z-Transform
 
@@ -270,19 +270,19 @@ $$
 
 ## 7.7 System Function Algebra and Block Diagram Representations
 
-<div align = center><img height = 150 src ="./assets/Ch_7_figure_4.png"></div>
+<div align = center><img height = 150 src ="../assets/Ch_7_figure_4.png"></div>
 
 $$
 H(z) =H_1(z)+H_2(z)
 $$
 
-<div align = center><img height = 60 src ="./assets/Ch_7_figure_5.png"></div>
+<div align = center><img height = 60 src ="../assets/Ch_7_figure_5.png"></div>
 
 $$
 H(z) = H_1(z)\cdot H_2(z)
 $$
 
-<div align = center><img height = 175 src ="./assets/Ch_7_figure_6.png"></div>
+<div align = center><img height = 175 src ="../assets/Ch_7_figure_6.png"></div>
 
 $$
 H(z) = \frac{H_1(z)}{1+H_1(z)\cdot H_2(z)}

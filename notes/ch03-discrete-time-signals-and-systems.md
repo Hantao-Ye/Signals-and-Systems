@@ -86,7 +86,7 @@ $$
 r[n]=nu[n]
 $$
 
-<div align =center><img src = "./assets/Ch_3_figure_1.png"></div>
+<div align =center><img src = "../assets/Ch_3_figure_1.png"></div>
 
 - Real Exponential Sequence
 
@@ -94,7 +94,7 @@ $$
 x[n]=a^n u[n]
 $$
 
-<div align =center><img src = "./assets/Ch_3_figure_2.png"></div>
+<div align =center><img src = "../assets/Ch_3_figure_2.png"></div>
 
 - Sinusoidal Sequence
 
@@ -110,7 +110,7 @@ $$
 
 ## 3.2 Discrete-Time System Block Diagram Representations
 
-<div align = center><img src = "./assets/Ch_3_figure_3.png"></div>
+<div align = center><img src = "../assets/Ch_3_figure_3.png"></div>
 
 ## 3.3 Linear Constant-Coefficient Difference Equation
 

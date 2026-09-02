@@ -44,7 +44,7 @@ $$
 \end{split}
 $$
 
-<div align=center><img height = 300 src = "./assets/Ch_4_figure_1.png"></div>
+<div align=center><img height = 300 src = "../assets/Ch_4_figure_1.png"></div>
 
 - x(t) is real and even
 
@@ -86,7 +86,7 @@ $$
 \end{aligned}
 $$
 
-<div align=center><img height = 300 src = "./assets/Ch_4_figure_2.png"></div>
+<div align=center><img height = 300 src = "../assets/Ch_4_figure_2.png"></div>
 
 $$
 \begin{split}
@@ -183,7 +183,7 @@ $$
 
 the truncated Fourier series approximation $x_N(t)$ of a discontinuous signal $x(t)$ will in general exhibit high-frequency ripples and overshoot $x(t)$ near the discontinuities
 
-<div align = center><img src = "./assets/Ch_4_figure_3.png"></div>
+<div align = center><img src = "../assets/Ch_4_figure_3.png"></div>
 
 ## 4.3 Parseval's Relation
 

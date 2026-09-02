@@ -20,7 +20,7 @@ quantity exhibiting variation in time or variation in space
 
 **signals can be represented by graph**
 
-<div align = center><img src ="./assets/Ch_1_figure_1.png"></div>
+<div align = center><img src ="../assets/Ch_1_figure_1.png"></div>
 
 ## 1.2 Classifications of Signals
 
@@ -38,22 +38,22 @@ $$
 x[n]=2^n
 $$
 
-![Ch_1_figure_2](assets/Ch_1_figure_2.png)
+![Ch_1_figure_2](../assets/Ch_1_figure_2.png)
 
 - the independent variable is inherently discrete
 
-![Ch_1_figure_3](assets/Ch_1_figure_3.png)
+![Ch_1_figure_3](../assets/Ch_1_figure_3.png)
 
 - sampling of continuous-time signals
 
-![Ch_1_figure_4](assets/Ch_1_figure_4.png)
+![Ch_1_figure_4](../assets/Ch_1_figure_4.png)
 
 ### analog and digital signals
 
 - analog signals: continuous in both time and amplitude
 - digital signals: discrete in both time and amplitude
 
-![Ch_1_figure_5](assets/Ch_1_figure_5.png)
+![Ch_1_figure_5](../assets/Ch_1_figure_5.png)
 
 ### periodic and aperiodic signals
 
@@ -81,15 +81,15 @@ $$
 
 - energy signals $0<E<\infty$, $P\to 0$
 
-<div align=center><img src = "./assets/Ch_1_figure_6.png"></div>
+<div align=center><img src = "../assets/Ch_1_figure_6.png"></div>
 
 - power signals $0<P<\infty$, $E\to\infty$
 
-<div align=center><img src="./assets/Ch_1_figure_7.png"></div>
+<div align=center><img src="../assets/Ch_1_figure_7.png"></div>
 
 - signals with neither finite E nor finite P $E\to\infty$, $P\to \infty$
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_8.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_8.png"></div>
 
 ## 1.3 Transformations of the Independent Variable of Signals
 
@@ -124,7 +124,7 @@ $$
 x(t)=Ce^{at}
 $$
 
-<div align = center><img src = "./assets/Ch_1_figure_9.png"></div>
+<div align = center><img src = "../assets/Ch_1_figure_9.png"></div>
 
 ### Periodic Complex Exponential and Sinusoidal Signals
 
@@ -153,21 +153,21 @@ $$
 Sa(t)=\frac{\sin{t}}{t}
 $$
 <div align = center>
-<img src = "./assets/Ch_1_figure_16.png"></div>
+<img src = "../assets/Ch_1_figure_16.png"></div>
 
 ## 1.5 The Unit Impulse and Unit Step Functions
 
 ### Unit Step Function
 
-<div align = center><img height =150 src = "./assets/Ch_1_figure_10.png"></div>
+<div align = center><img height =150 src = "../assets/Ch_1_figure_10.png"></div>
 
 ### Unit Impulse Function
 
-<div align = center><img height = 360 width = 600 src = "./assets/Ch_1_figure_11.png"></div>
+<div align = center><img height = 360 width = 600 src = "../assets/Ch_1_figure_11.png"></div>
 
 1. **Sampling Property**
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_12.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_12.png"></div>
 
 2. Even Function
 
@@ -193,7 +193,7 @@ $$
 
 ### Impulse Doublet Signal
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_13.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_13.png"></div>
 
 1. **Sampling Property**
 $$
@@ -220,11 +220,11 @@ $$
 
 ### Even and Odd Components
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_14.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_14.png"></div>
 
 ### Real and Imaginary Components
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_15.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_15.png"></div>
 
 ## 1.7 Systems
 
@@ -241,19 +241,19 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - series interconnection
 
-  <div align = center><img height = 150 src = "./assets/Ch_1_figure_17.png"></div>
+  <div align = center><img height = 150 src = "../assets/Ch_1_figure_17.png"></div>
 
 - parallel interconnection
 
-  <div align = center><img height = 180 src = "./assets/Ch_1_figure_18.png"></div>
+  <div align = center><img height = 180 src = "../assets/Ch_1_figure_18.png"></div>
 
 - feedback connection
 
-  <div align = center><img src = "./assets/Ch_1_figure_19.png"></div>
+  <div align = center><img src = "../assets/Ch_1_figure_19.png"></div>
 
 - complicated connection which combine the former two interconnections
 
-  <div align = center><img src = "./assets/Ch_1_figure_20.png"></div>
+  <div align = center><img src = "../assets/Ch_1_figure_20.png"></div>
 
 ## 1.8 Basic System Properties
 
@@ -261,18 +261,18 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - additivity
 
-<div align = center><img height = 100 src ="./assets/Ch_1_figure_21.png"></div>
+<div align = center><img height = 100 src ="../assets/Ch_1_figure_21.png"></div>
 
 - homogeneity
 
-<div align = center><img height = 80 src = "./assets/Ch_1_figure_22.png"></div>
-<div align = center><img height = 160  src = "./assets/Ch_1_figure_23.png"></div>
+<div align = center><img height = 80 src = "../assets/Ch_1_figure_22.png"></div>
+<div align = center><img height = 160  src = "../assets/Ch_1_figure_23.png"></div>
 
 ### Time-Invariant
 
-<div align = center><img height = 120 src = "./assets/Ch_1_figure_24.png"></div>
+<div align = center><img height = 120 src = "../assets/Ch_1_figure_24.png"></div>
 
-<div align = center><img height = 200 src = "./assets/Ch_1_figure_25.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_1_figure_25.png"></div>
 
 ### With Memory
 
@@ -300,10 +300,10 @@ a process in which **input signals** are transformed by the system or cause the 
 
 distinct input lead to distinct output
 
-<div align = center><img height = 100 src = "./assets/Ch_1_figure_26.png"></div>
+<div align = center><img height = 100 src = "../assets/Ch_1_figure_26.png"></div>
 
 ### Stability
 
 if the input to a stable system is bounded, then the output must also be bounded
 
-<div align = center><img src = "./assets/Ch_1_figure_27.png"></div>
+<div align = center><img src = "../assets/Ch_1_figure_27.png"></div>

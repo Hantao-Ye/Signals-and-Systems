@@ -87,13 +87,13 @@ the representation of $X(s)$ through its poles an zeros in the s-plane is referr
 
 the line $\Re\{s\}=\sigma_0$ is in the ROC
 
-<div align = center><img src = "./assets/Ch_6_figure_1.png"></div>
+<div align = center><img src = "../assets/Ch_6_figure_1.png"></div>
 
 - If $x(t)$ is **right sided**, then all values of s for which $\Re\{s\}>\sigma_0$ will also be in the ROC; and the ROC of a right-sided signal is a right-half plane
 - If $x(t)$ is **left sided**, then all values of s for which $\Re\{s\}<\sigma_0$ will also be in the ROC; and the ROC of a left-sided signal is a left-half plane
 - If $x(t)$ is **two sided**, then the ROC will consist of a strip in the s-plane that includes the line $\Re\{s\}=\sigma_0$
 
-<div align = center><img src = "./assets/Ch_6_figure_2.png"></div>
+<div align = center><img src = "../assets/Ch_6_figure_2.png"></div>
 
 - If the Laplace transform $X(s)$ of $x(t)$ is rational, then its ROC is bounded by poles or extends to infinity. In addition, no poles of $X(s)$ are contained in the ROC
 - If the Laplace transform $X(s)$ of $x(t)$ is rational, then if $x(t)$ is right sided, the ROC is the region in the s-plane to the right of the rightmost pole. If $x(t)$ is left sided, the ROC is the region in the s-plane to the left of the leftmost pole
@@ -152,7 +152,7 @@ j\omega -z_i = A_i e^{j\phi_i}\\[2ex]
 j\omega -p_j = B_j e^{j\phi_i}\\[2ex]
 $$
 
-<div align = center><img height = 200px src = "./assets/Ch_6_figure_3.png"></div>
+<div align = center><img height = 200px src = "../assets/Ch_6_figure_3.png"></div>
 
 - Magnitude:
   $$
@@ -266,7 +266,7 @@ $$
 
 #### Resistor
 
-<div align = center><img height = 200 src = "./assets/Ch_6_figure_4.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_6_figure_4.png"></div>
 
 $$
 v_R(t) = Ri_R(t)\\[2ex]
@@ -275,8 +275,8 @@ $$
 
 #### Inductor
 
-<div align = center><img height = 200 src = "./assets/Ch_6_figure_5.png"></div>
-<div align = center><img height = 200 src = "./assets/Ch_6_figure_6.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_6_figure_5.png"></div>
+<div align = center><img height = 200 src = "../assets/Ch_6_figure_6.png"></div>
 
 $$
 v_L(t) = L\frac{\mathrm{d}i_L(t)}{\mathrm{d}t}\\[2ex]
@@ -286,7 +286,7 @@ $$
 
 #### Conductor
 
-<div align = center><img height = 400 src = "./assets/Ch_6_figure_7.png"></div>
+<div align = center><img height = 400 src = "../assets/Ch_6_figure_7.png"></div>
 
 $$
 i_c(t) = C\frac{\mathrm{d}v_c(t)}{\mathrm{d}t}\\[2ex]
@@ -296,7 +296,7 @@ $$
 
 ## 6.7 System Function
 
-<div align = center><img width = 400 height = 100 src = "./assets/Ch_6_figure_8.png"></div>
+<div align = center><img width = 400 height = 100 src = "../assets/Ch_6_figure_8.png"></div>
 $$
 r(t) = e(t)*h(t)\longleftrightarrow R(s)= E(s)\cdot H(s)\\[2ex]
 H(s) = \frac{R(s)}{E(s)}\\[2ex]
@@ -306,7 +306,7 @@ $$
 
 - Single Pole
 
-<div align = center><img height = 450 width = 800 src = "./assets/Ch_6_figure_9.png"></div>
+<div align = center><img height = 450 width = 800 src = "../assets/Ch_6_figure_9.png"></div>
 
 - **Positive Real Number**: increase exponentially
 - **Negative Real Number**: decrease exponentially
@@ -315,7 +315,7 @@ $$
 
 - Conjugation Poles
 
-<div align = center><img height = 500 width = 800 src = "./assets/Ch_6_figure_10.png"></div>
+<div align = center><img height = 500 width = 800 src = "../assets/Ch_6_figure_10.png"></div>
 
 - **Poles on Imaginary Axis**: Constant amplitude shock
 - **Poles on Right Part of ROC**: Shock increase

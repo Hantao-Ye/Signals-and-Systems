@@ -42,14 +42,14 @@ check real or imaginary, even or odd
 
 We think of _an aperiodic signal_ as the limit of _a periodic signal_ as the period **becomes arbitrarily large**, and we examine the limiting behavior of the Fourier series representation for the signal
 
-<div align = center><img src = "./assets/Ch_5_figure_1.png"></div>
+<div align = center><img src = "../assets/Ch_5_figure_1.png"></div>
 
 $$
 a_k = \frac{1}{T}\int_{-T/2}^{T/2}{\tilde{x}(t)e^{-jk\omega_0t}\mathrm{d}t}\\[2ex]
 Ta_k = \int_{-T/2}^{T/2}{\tilde{x}(t)e^{-jk\omega_0t}\mathrm{d}t}\\[2ex]
 $$
 
-<div align = center><img width = 800 height = 250 src = "./assets/Ch_5_figure_2.png"></div>
+<div align = center><img width = 800 height = 250 src = "../assets/Ch_5_figure_2.png"></div>
 
 $$T\rightarrow \infty$$
 
