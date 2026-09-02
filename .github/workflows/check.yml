@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  math:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Checker unit tests
+        run: npm test
+      - name: Equations compile with KaTeX and MathJax, Markdown structure is portable
+        run: npm run check
+      - name: GitHub renders every equation unchanged
+        run: npm run check:github
+        env:
+          GH_TOKEN: ${{ github.token }}

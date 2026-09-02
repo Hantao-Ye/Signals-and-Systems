@@ -200,6 +200,21 @@ export function lintSnippet(s) {
       const ch = tl.match(/[^\x00-\x7f]/)[0];
       out.push(issue('E-NONASCII-MATH', at(k), tl.indexOf(ch) + 1, `non-ASCII character "${ch}" (U+${ch.codePointAt(0).toString(16).toUpperCase()}) inside math`));
     }
+    // A bare * is Markdown emphasis. Two of them on one line (even across two
+    // separate math spans, and even inside a $$ block) are turned into <em> and
+    // the math is destroyed. \ast renders identically and is inert.
+    const star = tl.indexOf('*');
+    if (star !== -1) {
+      out.push(issue('E-STAR-IN-MATH', at(k), star + 1,
+        'bare "*" inside math is eaten by GitHub as emphasis; use \\ast (or \\star)'));
+    }
+    // "](" is Markdown link syntax; GitHub parses the link first and the whole
+    // math element disappears. Separate them, e.g. {x[n]}(re^{j\omega}).
+    const link = tl.indexOf('](');
+    if (link !== -1) {
+      out.push(issue('E-MD-LINK', at(k), link + 1,
+        '"](" inside math is parsed as a Markdown link and destroys the block; brace the bracketed part, e.g. {x[n]}(...)'));
+    }
     if (/\\pod\b/.test(tl)) {
       out.push(issue('E-POD', at(k), tl.indexOf('\\pod') + 1, '\\pod is the amsmath "(mod ...)" macro, not parentheses'));
     }
@@ -231,11 +246,21 @@ export function lintSnippet(s) {
       }
     }
   }
+  if (s.kind !== 'block' && /\\begin\{/.test(tex)) {
+    out.push(issue('E-ENV-IN-INLINE', s.line, s.col,
+      'GitHub does not render \\begin{...} inside inline math; use a display $$ block, or write the cases out in words'));
+  }
   if (opens.includes('split')) {
     out.push(issue('W-SPLIT-ENV', s.line, 1, 'prefer \\begin{aligned} over \\begin{split} for portability'));
   }
-  if (s.inTable && /(^|[^\\])\|/.test(tex)) {
-    out.push(issue('E-TABLE-PIPE', s.line, s.col, 'bare | inside math in a table cell splits the cell; use \\lvert ... \\rvert or \\mid'));
+  // A bare | splits a table cell, and "|_{" is a Markdown emphasis opener that
+  // pairs with a later "_" and mangles the whole block.
+  if (/(^|[^\\])\|/.test(tex)) {
+    const where = tex.split('\n').findIndex((l) => /(^|[^\\])\|/.test(l));
+    out.push(issue(s.inTable ? 'E-TABLE-PIPE' : 'E-BARE-PIPE', s.kind === 'block' ? s.line + Math.max(0, where) : s.line, s.col,
+      s.inTable
+        ? 'bare | inside math in a table cell splits the cell; use \\lvert ... \\rvert or \\mid'
+        : 'bare | inside math; use \\lvert ... \\rvert, \\mid, or \\Bigg\\rvert for an evaluation bar'));
   }
   return Object.freeze(out);
 }
@@ -323,9 +348,14 @@ export function lintDocument(lines, fsLike) {
     if (/<img\b[^>]*\b(height|width)\s*=\s*"?\d+px/i.test(raw)) {
       out.push(issue('W-IMG-PX', lineNo, 1, 'height/width attributes take a bare number, not "200px"'));
     }
-    if (/<(div|img)\b[^>]*=\s*[^"'\s>]/i.test(raw) && /<(div|img)\b/.test(raw) && /\b\w+\s*=\s*[^"'\s]/.test(raw.replace(/"[^"]*"/g, ''))) {
-      out.push(issue('W-HTML-UNQUOTED', lineNo, 1, 'HTML attribute value should be quoted'));
-    }
+    // Unquoted HTML attribute values. Quoted values are blanked first so that an
+    // "=" inside alt text does not look like an attribute.
+    [...raw.matchAll(/<(?:div|img)\b[^>]*>/gi)].forEach((tag) => {
+      const stripped = tag[0].replace(/=\s*"[^"]*"/g, '=""').replace(/=\s*'[^']*'/g, "=''");
+      if (/\b[\w-]+\s*=\s*[^"'\s>]/.test(stripped)) {
+        out.push(issue('W-HTML-UNQUOTED', lineNo, tag.index + 1, 'HTML attribute value should be quoted'));
+      }
+    });
 
     // Indented code: 4+ spaces after a blank line, outside lists.
     if (/^ {4,}\S/.test(raw) && i > 0 && lines[i - 1].trim() === '' && !LIST_ITEM_RE.test(raw)) {

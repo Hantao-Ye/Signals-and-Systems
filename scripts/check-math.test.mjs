@@ -72,13 +72,15 @@ test('valid line breaks inside aligned are not flagged', () => {
   assert.deepEqual(lintAll(md), []);
 });
 
-test('cases inside a table cell must use \\cr, not \\\\', () => {
-  const bad = '| a | b |\n| :-: | :-: |\n| $\\begin{cases}1\\\\0\\end{cases}$ | c |';
-  assert.ok(rules(lintAll(bad)).includes('E-LINEBREAK-MIDLINE'));
-  const good = '| a | b |\n| :-: | :-: |\n| $\\begin{cases}1\\cr 0\\end{cases}$ | c |';
-  assert.deepEqual(lintAll(good), []);
-  assert.deepEqual(compileKatex('\\begin{cases}1\\cr 0\\end{cases}', false).errors, []);
-  assert.deepEqual(compileMathjax('\\begin{cases}1\\cr 0\\end{cases}', false).errors, []);
+test('an environment in a table cell is rejected whichever row separator is used', () => {
+  // GitHub renders no \begin{...} inside inline math, so \cr is not a workaround:
+  // the cell has to be written without an environment.
+  const withBackslashes = '| a | b |\n| :-: | :-: |\n| $\\begin{cases}1\\\\0\\end{cases}$ | c |';
+  assert.ok(rules(lintAll(withBackslashes)).includes('E-ENV-IN-INLINE'));
+  const withCr = '| a | b |\n| :-: | :-: |\n| $\\begin{cases}1\\cr 0\\end{cases}$ | c |';
+  assert.ok(rules(lintAll(withCr)).includes('E-ENV-IN-INLINE'));
+  const rewritten = '| a | b |\n| :-: | :-: |\n| $1$ for $\\lvert t\\rvert\\lt T$, $0$ otherwise | c |';
+  assert.deepEqual(lintAll(rewritten), []);
 });
 
 test('inline code is skipped', () => {
@@ -124,4 +126,34 @@ test('E-LT-GT is reported for bare < and > inside math', () => {
   assert.deepEqual(lintAll('energy $0\\lt E\\lt\\infty$'), []);
   assert.deepEqual(compileKatex('0\\lt E\\lt\\infty', false).errors, []);
   assert.deepEqual(compileMathjax('0\\lt E\\lt\\infty', false).errors, []);
+});
+
+test('an "=" inside quoted alt text is not an unquoted attribute', () => {
+  const md = '# A\n\n<div align="center"><img src="../assets/ok.png" alt="ramp r[n] = n u[n]" height="200"></div>\n';
+  assert.deepEqual(rules(lintDocument(md.split('\n'), fsOk)), []);
+});
+
+test('E-STAR-IN-MATH is reported for a bare * in math', () => {
+  assert.ok(rules(lintAll('$y=x*h$')).includes('E-STAR-IN-MATH'));
+  assert.ok(rules(lintAll('$$\ny[n]=(x[n]*h_1[n])*h_2[n]\n$$')).includes('E-STAR-IN-MATH'));
+  assert.deepEqual(lintAll('$y=x\\ast h$'), []);
+  assert.deepEqual(compileKatex('y=x\\ast h', false).errors, []);
+  assert.deepEqual(compileMathjax('y=x\\ast h', false).errors, []);
+});
+
+test('E-ENV-IN-INLINE is reported for an environment in inline math', () => {
+  assert.ok(rules(lintAll('see $\\begin{cases}1\\cr 0\\end{cases}$ here')).includes('E-ENV-IN-INLINE'));
+  assert.deepEqual(rules(lintAll('$$\n\\begin{cases}\n1\\\\\n0\n\\end{cases}\n$$')).filter((r) => r === 'E-ENV-IN-INLINE'), []);
+});
+
+test('E-MD-LINK is reported for Markdown link syntax inside math', () => {
+  assert.ok(rules(lintAll('$$\nx[n](re^{j\\omega})^{-n}\n$$')).includes('E-MD-LINK'));
+  assert.deepEqual(lintAll('$$\n{x[n]}(re^{j\\omega})^{-n}\n$$'), []);
+});
+
+test('E-BARE-PIPE is reported for a bare pipe in display math', () => {
+  assert.ok(rules(lintAll('$$\nX(z)|_{z=e^{j\\omega}}\n$$')).includes('E-BARE-PIPE'));
+  assert.deepEqual(lintAll('$$\nX(z)\\rvert_{z=e^{j\\omega}}\n$$'), []);
+  assert.deepEqual(compileKatex('X(z)\\rvert_{z=1}', true).errors, []);
+  assert.deepEqual(compileMathjax('\\Bigg\\rvert_{-\\infty}^{\\infty}', true).errors, []);
 });
