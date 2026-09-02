@@ -1,28 +1,30 @@
-# CH_1
+# Chapter 1: Signals and Systems
+
+This chapter introduces signals as mathematical functions, the classification of signals, the elementary transformations of the independent variable, the standard signal models used throughout the course (including the unit step and unit impulse), and the basic properties of the systems that act on signals.
 
 ## 1.1 Signals
 
-### communication system
+### Communication System
 
-a function conveys information about the behavior or attributes of some phenomenon
+A signal is a function that conveys information about the behavior or attributes of some phenomenon.
 
-### physical world
+### Physical World
 
-quantity exhibiting variation in time or variation in space
+A signal is a quantity exhibiting variation in time or variation in space.
 
-**signals are mathematical functions**
+**Signals are mathematical functions**
 
 - Independent variable = time
 
 - Dependent variable = voltage, flow rate, sound pressure, ...
 
-**signals can be represented by graph**
+**Signals can be represented by a graph**
 
-<div align="center"><img src="../assets/Ch_1_figure_1.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_1.png" alt="A signal drawn as a graph of amplitude against time"></div>
 
 ## 1.2 Classifications of Signals
 
-### continuous-time and discrete-time signals
+### Continuous-Time and Discrete-Time Signals
 
 - continuous-time signals' independent variable is continuous
 
@@ -36,24 +38,24 @@ $$
 x[n]=2^n
 $$
 
-![Ch_1_figure_2](../assets/Ch_1_figure_2.png)
+<div align="center"><img src="../assets/Ch_1_figure_2.png" alt="A discrete-time signal drawn as a stem plot over integer indices"></div>
 
 - the independent variable is inherently discrete
 
-![Ch_1_figure_3](../assets/Ch_1_figure_3.png)
+<div align="center"><img src="../assets/Ch_1_figure_3.png" alt="A quantity that is inherently defined only at discrete indices"></div>
 
 - sampling of continuous-time signals
 
-![Ch_1_figure_4](../assets/Ch_1_figure_4.png)
+<div align="center"><img src="../assets/Ch_1_figure_4.png" alt="A continuous-time signal and the discrete-time sequence obtained by sampling it"></div>
 
-### analog and digital signals
+### Analog and Digital Signals
 
 - analog signals: continuous in both time and amplitude
 - digital signals: discrete in both time and amplitude
 
-![Ch_1_figure_5](../assets/Ch_1_figure_5.png)
+<div align="center"><img src="../assets/Ch_1_figure_5.png" alt="Comparison of an analog waveform with its digital counterpart"></div>
 
-### periodic and aperiodic signals
+### Periodic and Aperiodic Signals
 
 - for continuous-time
 
@@ -67,53 +69,51 @@ $$
 x[n]=x[n+N]
 $$
 
-### determinate and random signals
+### Deterministic and Random Signals
 
-- **a determinate signal**: _x(t)_
+- a **deterministic signal**: _x(t)_
 
 - a random signal: cannot find a function to represent it
 
-        E.g.: noise, speech
+  _E.g.: noise, speech_
 
-### energy and power signals
+### Energy and Power Signals
 
 - energy signals $0\lt E\lt \infty$, $P\to 0$
 
-<div align="center"><img src="../assets/Ch_1_figure_6.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_6.png" alt="An energy signal that decays to zero"></div>
 
 - power signals $0\lt P\lt \infty$, $E\to\infty$
 
-<div align="center"><img src="../assets/Ch_1_figure_7.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_7.png" alt="A power signal of finite average power and infinite energy"></div>
 
 - signals with neither finite E nor finite P $E\to\infty$, $P\to \infty$
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_8.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_8.png" alt="A signal with neither finite energy nor finite average power" height="200"></div>
 
 ## 1.3 Transformations of the Independent Variable of Signals
 
-### time shift
+### Time Shift
 
 $$
 x(t)\to x(t-t_0)
 $$
 
-### time reversal _(left +, right -)_
+### Time Reversal _(left +, right -)_
 
 $$
 x(t)\to x(-t)
 $$
 
-### time scaling
+### Time Scaling
 
 $$
 x(t)\to x(k_0t)
 $$
 
-**First Scaling, Second Shift**
+**Scale first, then shift.**
 
-**先尺缩，再平移**
-
-## 1.4 Some Useful Signal Modes
+## 1.4 Some Useful Signal Models
 
 ### Real Exponential Signals
 
@@ -121,7 +121,7 @@ $$
 x(t)=Ce^{at}
 $$
 
-<div align="center"><img src="../assets/Ch_1_figure_9.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_9.png" alt="Growing and decaying real exponential signals"></div>
 
 ### Periodic Complex Exponential and Sinusoidal Signals
 
@@ -133,49 +133,50 @@ $$
 
 $$
 \begin{aligned}
-  C&=|C|e^{j\theta},\quad a=r+j\omega_0\\
-  Ce^{at}&=|C|e^{j\theta}e^{(r+j\omega_0)t}=|C|e^{rt}e^{j(\omega_0t+\theta)}\\
-  Ce^{at}&=|C|e^{rt}(\cos(\omega_0t+\theta)+j\sin(\omega_0t+\theta))
+  C&=\lvert C\rvert e^{j\theta},\quad a=r+j\omega_0\\
+  Ce^{at}&=\lvert C\rvert e^{j\theta}e^{(r+j\omega_0)t}=\lvert C\rvert e^{rt}e^{j(\omega_0t+\theta)}\\
+  Ce^{at}&=\lvert C\rvert e^{rt}(\cos(\omega_0t+\theta)+j\sin(\omega_0t+\theta))
 \end{aligned}
 $$
 
-- When r = 0, both parts are sinusoidal;
-- When r > 0, both parts are growing sinusoidal;
-- When r < 0, both parts are decaying sinusoidal (damped sinusoids).
+- When $r=0$, both parts are sinusoidal;
+- When $r\gt 0$, both parts are growing sinusoidal;
+- When $r\lt 0$, both parts are decaying sinusoidal (damped sinusoids).
 
-### Sampling Signals
+### Sampling Function
+
+The sampling function is the sinc-type function
 
 $$
 Sa(t)=\frac{\sin{t}}{t}
 $$
 
-<div align="center">
-<img src="../assets/Ch_1_figure_16.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_16.png" alt="The sampling function Sa(t), the sinc-type function sin(t) over t"></div>
 
 ## 1.5 The Unit Impulse and Unit Step Functions
 
 ### Unit Step Function
 
-<div align="center"><img height="150" src="../assets/Ch_1_figure_10.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_10.png" alt="The unit step function u(t)" height="150"></div>
 
 ### Unit Impulse Function
 
-<div align="center"><img height="360" width="600" src="../assets/Ch_1_figure_11.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_11.png" alt="The unit impulse function as the limit of a narrowing rectangular pulse of unit area" height="360" width="600"></div>
 
 1. **Sampling Property**
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_12.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_12.png" alt="The sifting property of the unit impulse" height="200"></div>
 
-2. Even Function
+2. **Even Function**
 
 $$
 \delta(t)=\delta(-t)
 $$
 
-3. Time Scaling
+3. **Time Scaling**
 
 $$
-\delta(kt)=\frac{1}{|k|}\delta(t)
+\delta(kt)=\frac{1}{\lvert k\rvert}\delta(t)
 $$
 
 4. **Relationship to Unit Step Function**
@@ -189,24 +190,24 @@ $$
 
 ### Impulse Doublet Signal
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_13.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_13.png" alt="The impulse doublet as the derivative of the unit impulse" height="200"></div>
 
 1. **Sampling Property**
 
 $$
 \begin{aligned}
-x(t)=\delta'(t-t_0)&=x(t_0)\delta'(t-t_0)-x'(t_0)\delta(t-t_0)\\
-\int_{-\infty}^{\infty}{x(t_0)\delta'(t-t_0)\mathrm{d}t}&=-x'(t_0)
+x(t)\delta'(t-t_0)&=x(t_0)\delta'(t-t_0)-x'(t_0)\delta(t-t_0)\\
+\int_{-\infty}^{\infty}{x(t)\delta'(t-t_0)\mathrm{d}t}&=-x'(t_0)
 \end{aligned}
 $$
 
-2. Scaling
+2. **Scaling**
 
 $$
-\delta'(kt)=\frac{1}{k|k|}\delta'(t),k\neq0
+\delta'(kt)=\frac{1}{k\lvert k\rvert}\delta'(t),\quad k\neq0
 $$
 
-3. Odd Function
+3. **Odd Function**
 
 $$
 \delta'(t)=-\delta'(-t)
@@ -216,20 +217,20 @@ $$
 
 ### Even and Odd Components
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_14.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_14.png" alt="Decomposition of a signal into its even and odd components" height="200"></div>
 
 ### Real and Imaginary Components
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_15.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_15.png" alt="Decomposition of a complex signal into its real and imaginary components" height="200"></div>
 
 ## 1.7 Systems
 
-a process in which **input signals** are transformed by the system or cause the system to respond in some way, resulting in other signals as **outputs**
+A system is a process in which **input signals** are transformed by the system, or cause the system to respond in some way, resulting in other signals as **outputs**.
 
 ### Descriptions
 
 - input and output description
-  N-order linear differential equation
+  Nth-order linear differential equation
 - state-space description
   N first-order differential equations
 
@@ -237,19 +238,19 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - series interconnection
 
-  <div align="center"><img height="150" src="../assets/Ch_1_figure_17.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_17.png" alt="Two systems connected in series" height="150"></div>
 
 - parallel interconnection
 
-  <div align="center"><img height="180" src="../assets/Ch_1_figure_18.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_18.png" alt="Two systems connected in parallel" height="180"></div>
 
 - feedback connection
 
-  <div align="center"><img src="../assets/Ch_1_figure_19.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_19.png" alt="A feedback connection of two systems"></div>
 
-- complicated connection which combine the former two interconnections
+- complicated connection which combines the former two interconnections
 
-  <div align="center"><img src="../assets/Ch_1_figure_20.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_20.png" alt="A composite interconnection combining series and parallel connections"></div>
 
 ## 1.8 Basic System Properties
 
@@ -257,18 +258,18 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - additivity
 
-<div align="center"><img height="100" src="../assets/Ch_1_figure_21.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_21.png" alt="Additivity: the response to a sum of inputs is the sum of the responses" height="100"></div>
 
 - homogeneity
 
-<div align="center"><img height="80" src="../assets/Ch_1_figure_22.png"></div>
-<div align="center"><img height="160" src="../assets/Ch_1_figure_23.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_22.png" alt="Homogeneity: scaling the input scales the response by the same factor" height="80"></div>
+<div align="center"><img src="../assets/Ch_1_figure_23.png" alt="The superposition property combining additivity and homogeneity" height="160"></div>
 
-### Time-Invariant
+### Time-Invariance
 
-<div align="center"><img height="120" src="../assets/Ch_1_figure_24.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_24.png" alt="Time invariance: a shift of the input produces the same shift of the output" height="120"></div>
 
-<div align="center"><img height="200" src="../assets/Ch_1_figure_25.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_25.png" alt="Example checking a system for time invariance" height="200"></div>
 
 ### With Memory
 
@@ -278,29 +279,28 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - system with memory
 
-  it **retains or stores information** about input values at time other than the current time
+  it **retains or stores information** about input values at times other than the current time
   _E.g.: Accumulator, Delay;_
 
 ### Causality
 
-- casual system
+- causal system
 
   output depends **only on the input at present time** and in the past
 
-  _All memoryless systems are casual systems_
+  _All memoryless systems are causal systems_
 
-- non-casual system
+- non-causal system
   _E.g.: Data Smoothing_
 
 ### Invertibility
 
-distinct input lead to distinct output
+Distinct inputs lead to distinct outputs.
 
-<div align="center"><img height="100" src="../assets/Ch_1_figure_26.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_26.png" alt="An invertible system followed by its inverse system" height="100"></div>
 
 ### Stability
 
-if the input to a stable system is bounded, then the output must also be bounded
+If the input to a stable system is bounded, then the output must also be bounded.
 
-<div align="center"><img src="../assets/Ch_1_figure_27.png"></div>
-
+<div align="center"><img src="../assets/Ch_1_figure_27.png" alt="A bounded input producing a bounded output"></div>
