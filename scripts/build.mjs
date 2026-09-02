@@ -149,7 +149,11 @@ function renderMarkdown(sourcePath, css) {
 
   const h1Open = tokens.findIndex((t) => t.type === 'heading_open' && t.tag === 'h1');
   const title = h1Open === -1 ? path.basename(sourcePath, '.md') : plainText(tokens[h1Open + 1]);
-  const splitAt = h1Open === -1 ? 0 : h1Open + 3; // after heading_close
+  // Put the TOC after the H1 and the chapter's opening paragraph, so the page
+  // reads title -> what this chapter covers -> contents.
+  const afterH1 = h1Open === -1 ? 0 : h1Open + 3; // after heading_close
+  const firstParaClose = tokens.findIndex((t, i) => i >= afterH1 && t.type === 'paragraph_close');
+  const splitAt = firstParaClose === -1 ? afterH1 : firstParaClose + 1;
   const body =
     md.renderer.render(tokens.slice(0, splitAt), md.options, env) +
     buildToc(md, tokens, env) +
