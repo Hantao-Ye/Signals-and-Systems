@@ -1,7 +1,5 @@
 # CH_7
 
-[TOC]
-
 ## Introduction
 
 the z-transform is the discrete-time counterpart of the Laplace transform
@@ -29,7 +27,7 @@ $X(re^{j\omega})$ is the Fourier transform of $x[n]$ multiplied by a real expone
 for $r = 1$, or equivalently, $|z| = 1$, z-transform equation reduces to the Fourier transform
 
 $$
-X(z)|_{z=e^{j\omega}} = X(e^{j\omega})=\mathcal{F}\{x[n]\}
+X(z)|_{z=e^{j\omega}} = X(e^{j\omega})=\mathcal{F}\lbrace x[n]\rbrace
 $$
 
 the z-transform reduces to the Fourier transform for values of z on the unit circle
@@ -39,9 +37,9 @@ the z-transform reduces to the Fourier transform for values of z on the unit cir
 ### The Relationship of Laplace Transform and z-Transform
 
 $$
-x_s(t) = x(t)\cdot\delta_T(t) = x(t)\sum_{n= - \infty}^{\infty}{\delta(t-nT)}= \sum_{n= -\infty}^{\infty}{x(nT)\delta(t-nT)}\\[2ex]
+x_s(t) = x(t)\cdot\delta_T(t) = x(t)\sum_{n= - \infty}^{\infty}{\delta(t-nT)}= \sum_{n= -\infty}^{\infty}{x(nT)\delta(t-nT)}\\
 \begin{aligned}
-    X(s) &= \int_{-\infty}^{\infty}{\sum_{n=-\infty}^{\infty}{x(nT)\delta(t-nT)e^{-st}\mathrm{d}t}}\\[2ex]
+    X(s) &= \int_{-\infty}^{\infty}{\sum_{n=-\infty}^{\infty}{x(nT)\delta(t-nT)e^{-st}\mathrm{d}t}}\\
     &= \sum_{n=-\infty}^{\infty}{x(nT)\int_{-\infty}^{\infty}{\delta(t-nT)e^{st}\mathrm{d}t}} = \sum_{n=-\infty}^{\infty}{x(nT)e^{-snT}}
 \end{aligned}
 $$
@@ -57,11 +55,11 @@ $$
 since $s = \sigma+j\omega$ and $z = e^{sT}$
 
 $$
-z = e^{(\sigma+j\omega)T}=e^{\sigma T}\cdot e^{j\omega T}\\[2ex]
+z = e^{(\sigma+j\omega)T}=e^{\sigma T}\cdot e^{j\omega T}\\
 z = r e^{j\theta}\Rightarrow
 \begin{cases}
-    \text{radius:}\;r = e^{\sigma T}\\[2ex]
-    \text{angle:}\;\theta = \omega T = 2\pi \frac{\omega}{\omega_s}
+    \text{radius:}\quad r = e^{\sigma T}\\
+    \text{angle:}\quad \theta = \omega T = 2\pi \frac{\omega}{\omega_s}
 \end{cases}
 $$
 
@@ -70,13 +68,15 @@ where $\omega_s$ is the sampling frequency
 ![Figure_2](../assets/Ch_7_figure_2.png)
 
 $$
-\sigma = 0 \longleftrightarrow r = 1\\[2ex]
-\sigma < 0 \longleftrightarrow r < 1\\[2ex]
-\sigma > 0 \longleftrightarrow r > 1\\[2ex]
-\sigma:-\infty\to\infty \longleftrightarrow r: 0 \to \infty\\[2ex]
-\sigma = 0 ,\; \omega = 0 \longleftrightarrow r= 1 ,\; \theta=0\\[2ex]
-\omega = 0\longleftrightarrow \theta= 0\\[2ex]
-\omega = \pm\frac{\omega_s}{2}\longleftrightarrow \theta= \pi\\[2ex]
+\begin{gathered}
+\sigma = 0 \longleftrightarrow r = 1\\
+\sigma \lt  0 \longleftrightarrow r \lt  1\\
+\sigma \gt  0 \longleftrightarrow r \gt  1\\
+\sigma:-\infty\to\infty \longleftrightarrow r: 0 \to \infty\\
+\sigma = 0 ,\quad  \omega = 0 \longleftrightarrow r= 1 ,\quad  \theta=0\\
+\omega = 0\longleftrightarrow \theta= 0\\
+\omega = \pm\frac{\omega_s}{2}\longleftrightarrow \theta= \pi
+\end{gathered}
 $$
 
 > if the ROC includes the unit circle, then the Fourier transform also converges
@@ -91,8 +91,8 @@ $$
 ---
 
 3. if $x[n]$ is of finite duration, then the ROC is the entire z-plane, except possibly $z=0$ and/or $z = \infty$
-4. if $x[n]$ is a right-sided sequence, and if the circle $|z| = r_0$ is in the ROC, then all finite values of z for which $|z|>r_0$ will also be in the ROC
-5. if $x[n]$ is a left-sided sequence, and if the circle $|z| = r_0$ is in the ROC, then all values of z for which $0<|z|<r_0$ will also be in the ROC
+4. if $x[n]$ is a right-sided sequence, and if the circle $|z| = r_0$ is in the ROC, then all finite values of z for which $|z|\gt r_0$ will also be in the ROC
+5. if $x[n]$ is a left-sided sequence, and if the circle $|z| = r_0$ is in the ROC, then all values of z for which $0\lt |z|\lt r_0$ will also be in the ROC
 
 ---
 
@@ -126,8 +126,10 @@ The coefficients in this power series are the sequence values $x[n]$ since $\del
 ## 7.4 Geometric Evaluation of Fourier Transform from the Pole-Zero Plot
 
 $$
-H(z)=\frac{\prod_{r=1}^{M}{\pod{z-z_r}}}{\prod_{k=1}^{N}{\pod{z-p_k}}}\\[2ex]
-H(e^{j\omega})=\frac{\prod_{r=1}^{M}{\pod{e^{j\omega}-z_r}}}{\prod_{k=1}^{N}{\pod{e^{j\omega}-p_k}}}\\[2ex]
+\begin{gathered}
+H(z)=\frac{\prod_{r=1}^{M}{(z-z_r)}}{\prod_{k=1}^{N}{(z-p_k)}}\\
+H(e^{j\omega})=\frac{\prod_{r=1}^{M}{\pod{e^{j\omega}-z_r}}}{\prod_{k=1}^{N}{\pod{e^{j\omega}-p_k}}}
+\end{gathered}
 $$
 
 Let $e^{j\omega}-z_r = A-r e^{j\psi_r}$, $e^{j\omega}-p_k=B_ke^{j\theta_k}$
@@ -135,7 +137,7 @@ Let $e^{j\omega}-z_r = A-r e^{j\psi_r}$, $e^{j\omega}-p_k=B_ke^{j\theta_k}$
 - Magnitude Response: $|H(e^{j\omega})|=\frac{\prod_{r=1}^M{A_r}}{\prod_{k=1}^N{B_k}}$
 - Phase Response: $\phi(\omega） = \sum_{r=1}^{M}{}\psi_r-\sum_{k=1}^N{\theta_k}$
 
-<div align = center><img height = 400 width = 450 src = "../assets/Ch_7_figure_3.png"></div>
+<div align="center"><img height="400" width="450" src="../assets/Ch_7_figure_3.png"></div>
 
 ## 7.5 Properties of the z-Transform
 
@@ -155,8 +157,8 @@ $$
 
 with ROC = R, except for the possible addition or deletion of the origin or infinity
 
-> For $n_0>0$, poles will be introduced at $z=0$
-> For $n_0<0$, zeros will be introduced at $z=0$
+> For $n_0\gt 0$, poles will be introduced at $z=0$
+> For $n_0\lt 0$, zeros will be introduced at $z=0$
 
 ### Scaling in the z-Domain
 
@@ -173,7 +175,7 @@ with ROC = $|z_0|R$
 $$
 x_{(k)}[n]=
 \begin{cases}
-    x[n/k]\qquad \text{if n is a multiple of k}\\[2ex]
+    x[n/k]\qquad \text{if n is a multiple of k}\\
     0\qquad \text{if n is not multiple of k}
 \end{cases}
 $$
@@ -208,8 +210,10 @@ with ROC containing $R_1\cap R_2$
 ### Difference and Sum Property in Time Domain
 
 $$
-x[n]-x[n-1]\longleftrightarrow (1-z^{-1})X(z)\\[2ex]
+\begin{gathered}
+x[n]-x[n-1]\longleftrightarrow (1-z^{-1})X(z)\\
 \sum_{k=-\infty}^{n}{x[k]}\longleftrightarrow \frac{1}{1-z^{-1}}X(z)
+\end{gathered}
 $$
 
 ### Differentiation in the z-Domain
@@ -225,8 +229,10 @@ with ROC = R
 if $x[n]$ is a casual sequence, then
 
 $$
-x[0] = \lim_{z\to\infty}{X(z)}\\[2ex]
+\begin{gathered}
+x[0] = \lim_{z\to\infty}{X(z)}\\
 x[n+1] \longleftrightarrow z[X(z)-x(0)]
+\end{gathered}
 $$
 
 ## 7.6 Analysis and Characterization of LTI System Using z-Transform
@@ -264,25 +270,25 @@ $$
 | :------: | :-------------------------------: | :------------------: | :--------------------------------------: |
 | 极点位置 |            $h(t)$特点             |       极点位置       |                $h[n]$特点                |
 |  虚轴上  |               等辐                |       单位圆上       |                   等辐                   |
-|  原点处  | $u(t)\leftrightarrow \frac{1}{s}$ | $\theta = 0\; z = 1$ | $u[n]\leftrightarrow \frac{1}{1-z^{-1}}$ |
+|  原点处  | $u(t)\leftrightarrow \frac{1}{s}$ | $\theta = 0\quad  z = 1$ | $u[n]\leftrightarrow \frac{1}{1-z^{-1}}$ |
 | 左半平面 |               减幅                |       单位圆内       |                   减幅                   |
 | 右半平面 |               增幅                |       单位圆外       |                   增幅                   |
 
 ## 7.7 System Function Algebra and Block Diagram Representations
 
-<div align = center><img height = 150 src ="../assets/Ch_7_figure_4.png"></div>
+<div align="center"><img height="150" src="../assets/Ch_7_figure_4.png"></div>
 
 $$
 H(z) =H_1(z)+H_2(z)
 $$
 
-<div align = center><img height = 60 src ="../assets/Ch_7_figure_5.png"></div>
+<div align="center"><img height="60" src="../assets/Ch_7_figure_5.png"></div>
 
 $$
 H(z) = H_1(z)\cdot H_2(z)
 $$
 
-<div align = center><img height = 175 src ="../assets/Ch_7_figure_6.png"></div>
+<div align="center"><img height="175" src="../assets/Ch_7_figure_6.png"></div>
 
 $$
 H(z) = \frac{H_1(z)}{1+H_1(z)\cdot H_2(z)}
@@ -323,8 +329,10 @@ need more examples
 ### Definition
 
 $$
-X(e^{j\omega}) = \sum_{n=-\infty}^{\infty}{x[n]e^{-j\omega n}}\\[2ex]
+\begin{gathered}
+X(e^{j\omega}) = \sum_{n=-\infty}^{\infty}{x[n]e^{-j\omega n}}\\
 x[n] = \frac{1}{2\pi} \int_{-\pi}^{\pi}{X(e^{j\omega})e^{j\omega n}\mathrm{d}\omega}
+\end{gathered}
 $$
 
 ### Relationship between DTFT and z-Transform
@@ -340,15 +348,19 @@ periodic with period $2\pi$
 ### Definition
 
 $$
-H(e^{j\omega}) = \sum_{n=-\infty}^{\infty}{h[n]e^{-jn\omega}}\\[2ex]
+\begin{gathered}
+H(e^{j\omega}) = \sum_{n=-\infty}^{\infty}{h[n]e^{-jn\omega}}\\
 h[n] = \frac{1}{2\pi}\int_{-\pi}^{\pi}{H(e^{j\omega})e^{jn\omega}\mathrm{d}\omega}
+\end{gathered}
 $$
 
 For a casual and stable system, let $x[n]=e^{j\omega n}$
 
 $$
-y[n] = x[n]*h[n] = \sum_{k=-\infty}^{\infty}{h[k]x[n-k]} = \sum_{k=-\infty}^{\infty}{h[k]e^{j\omega(n-k)}}\\[2ex]
+\begin{gathered}
+y[n] = x[n]*h[n] = \sum_{k=-\infty}^{\infty}{h[k]x[n-k]} = \sum_{k=-\infty}^{\infty}{h[k]e^{j\omega(n-k)}}\\
 = e^{j\omega n}\sum_{k=-\infty}^{\infty}{h[k]e^{-j\omega k}}
+\end{gathered}
 $$
 
 Let $H(e^{j\omega})=\sum_{n=-\infty}^{\infty}{h[n]e^{-j\omega n}}$
@@ -356,9 +368,12 @@ Let $H(e^{j\omega})=\sum_{n=-\infty}^{\infty}{h[n]e^{-j\omega n}}$
 then it comes to
 
 $$
-y[n] = e^{j\omega n}H(e^{j\omega})\\[2ex]
+\begin{gathered}
+y[n] = e^{j\omega n}H(e^{j\omega})\\
 H(e^{j\omega}) = H(z)|_{z=e^{j\omega}}=|H(e^{j\omega})|\cdot e^{j\phi(\omega)}
+\end{gathered}
 $$
 
 - Magnitude Response: $|H(e^{j\omega})|\sim\omega$
 - Phase Response: $\phi(\omega)\sim\omega$
+

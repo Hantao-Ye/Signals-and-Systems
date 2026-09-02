@@ -1,7 +1,5 @@
 # CH_1
 
-[TOC]
-
 ## 1.1 Signals
 
 ### communication system
@@ -20,7 +18,7 @@ quantity exhibiting variation in time or variation in space
 
 **signals can be represented by graph**
 
-<div align = center><img src ="../assets/Ch_1_figure_1.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_1.png"></div>
 
 ## 1.2 Classifications of Signals
 
@@ -79,17 +77,17 @@ $$
 
 ### energy and power signals
 
-- energy signals $0<E<\infty$, $P\to 0$
+- energy signals $0\lt E\lt \infty$, $P\to 0$
 
-<div align=center><img src = "../assets/Ch_1_figure_6.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_6.png"></div>
 
-- power signals $0<P<\infty$, $E\to\infty$
+- power signals $0\lt P\lt \infty$, $E\to\infty$
 
-<div align=center><img src="../assets/Ch_1_figure_7.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_7.png"></div>
 
 - signals with neither finite E nor finite P $E\to\infty$, $P\to \infty$
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_8.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_8.png"></div>
 
 ## 1.3 Transformations of the Independent Variable of Signals
 
@@ -111,7 +109,6 @@ $$
 x(t)\to x(k_0t)
 $$
 
-
 **First Scaling, Second Shift**
 
 **先尺缩，再平移**
@@ -124,7 +121,7 @@ $$
 x(t)=Ce^{at}
 $$
 
-<div align = center><img src = "../assets/Ch_1_figure_9.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_9.png"></div>
 
 ### Periodic Complex Exponential and Sinusoidal Signals
 
@@ -136,8 +133,8 @@ $$
 
 $$
 \begin{aligned}
-  C&=|C|e^{j\theta},\;a=r+j\omega_0\\[2ex]
-  Ce^{at}&=|C|e^{j\theta}e^{(r+j\omega_0)t}=|C|e^{rt}e^{j(\omega_0t+\theta)}\\[2ex]
+  C&=|C|e^{j\theta},\quad a=r+j\omega_0\\
+  Ce^{at}&=|C|e^{j\theta}e^{(r+j\omega_0)t}=|C|e^{rt}e^{j(\omega_0t+\theta)}\\
   Ce^{at}&=|C|e^{rt}(\cos(\omega_0t+\theta)+j\sin(\omega_0t+\theta))
 \end{aligned}
 $$
@@ -148,26 +145,26 @@ $$
 
 ### Sampling Signals
 
-
 $$
 Sa(t)=\frac{\sin{t}}{t}
 $$
-<div align = center>
-<img src = "../assets/Ch_1_figure_16.png"></div>
+
+<div align="center">
+<img src="../assets/Ch_1_figure_16.png"></div>
 
 ## 1.5 The Unit Impulse and Unit Step Functions
 
 ### Unit Step Function
 
-<div align = center><img height =150 src = "../assets/Ch_1_figure_10.png"></div>
+<div align="center"><img height="150" src="../assets/Ch_1_figure_10.png"></div>
 
 ### Unit Impulse Function
 
-<div align = center><img height = 360 width = 600 src = "../assets/Ch_1_figure_11.png"></div>
+<div align="center"><img height="360" width="600" src="../assets/Ch_1_figure_11.png"></div>
 
 1. **Sampling Property**
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_12.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_12.png"></div>
 
 2. Even Function
 
@@ -185,26 +182,25 @@ $$
 
 $$
 \begin{aligned}
-  u(t)&=\int_{-\infty}^{t}{\delta(\tau)\mathrm{d}\tau}\\[2ex]
+  u(t)&=\int_{-\infty}^{t}{\delta(\tau)\mathrm{d}\tau}\\
   \delta(t)&=\frac{\mathrm{d}u(t)}{\mathrm{d}t}
 \end{aligned}
 $$
 
-
 ### Impulse Doublet Signal
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_13.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_13.png"></div>
 
 1. **Sampling Property**
+
 $$
 \begin{aligned}
-x(t)=\delta'(t-t_0)&=x(t_0)\delta'(t-t_0)-x'(t_0)\delta(t-t_0)\\[2ex]
+x(t)=\delta'(t-t_0)&=x(t_0)\delta'(t-t_0)-x'(t_0)\delta(t-t_0)\\
 \int_{-\infty}^{\infty}{x(t_0)\delta'(t-t_0)\mathrm{d}t}&=-x'(t_0)
 \end{aligned}
 $$
 
 2. Scaling
-
 
 $$
 \delta'(kt)=\frac{1}{k|k|}\delta'(t),k\neq0
@@ -220,11 +216,11 @@ $$
 
 ### Even and Odd Components
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_14.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_14.png"></div>
 
 ### Real and Imaginary Components
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_15.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_15.png"></div>
 
 ## 1.7 Systems
 
@@ -241,19 +237,19 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - series interconnection
 
-  <div align = center><img height = 150 src = "../assets/Ch_1_figure_17.png"></div>
+  <div align="center"><img height="150" src="../assets/Ch_1_figure_17.png"></div>
 
 - parallel interconnection
 
-  <div align = center><img height = 180 src = "../assets/Ch_1_figure_18.png"></div>
+  <div align="center"><img height="180" src="../assets/Ch_1_figure_18.png"></div>
 
 - feedback connection
 
-  <div align = center><img src = "../assets/Ch_1_figure_19.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_19.png"></div>
 
 - complicated connection which combine the former two interconnections
 
-  <div align = center><img src = "../assets/Ch_1_figure_20.png"></div>
+  <div align="center"><img src="../assets/Ch_1_figure_20.png"></div>
 
 ## 1.8 Basic System Properties
 
@@ -261,18 +257,18 @@ a process in which **input signals** are transformed by the system or cause the 
 
 - additivity
 
-<div align = center><img height = 100 src ="../assets/Ch_1_figure_21.png"></div>
+<div align="center"><img height="100" src="../assets/Ch_1_figure_21.png"></div>
 
 - homogeneity
 
-<div align = center><img height = 80 src = "../assets/Ch_1_figure_22.png"></div>
-<div align = center><img height = 160  src = "../assets/Ch_1_figure_23.png"></div>
+<div align="center"><img height="80" src="../assets/Ch_1_figure_22.png"></div>
+<div align="center"><img height="160" src="../assets/Ch_1_figure_23.png"></div>
 
 ### Time-Invariant
 
-<div align = center><img height = 120 src = "../assets/Ch_1_figure_24.png"></div>
+<div align="center"><img height="120" src="../assets/Ch_1_figure_24.png"></div>
 
-<div align = center><img height = 200 src = "../assets/Ch_1_figure_25.png"></div>
+<div align="center"><img height="200" src="../assets/Ch_1_figure_25.png"></div>
 
 ### With Memory
 
@@ -300,10 +296,11 @@ a process in which **input signals** are transformed by the system or cause the 
 
 distinct input lead to distinct output
 
-<div align = center><img height = 100 src = "../assets/Ch_1_figure_26.png"></div>
+<div align="center"><img height="100" src="../assets/Ch_1_figure_26.png"></div>
 
 ### Stability
 
 if the input to a stable system is bounded, then the output must also be bounded
 
-<div align = center><img src = "../assets/Ch_1_figure_27.png"></div>
+<div align="center"><img src="../assets/Ch_1_figure_27.png"></div>
+

@@ -1,7 +1,5 @@
 # CH_2
 
-[TOC]
-
 ## Intro Linear Time-invariant system
 
 - linear
@@ -15,8 +13,8 @@
 
 $$
 \begin{aligned}
-    &C_0\frac{d^nr(t)}{dt^n}+C_1\frac{d^{n-1}r(t)}{dt^{n-1}}+\cdots+C_{n-1}\frac{dr(t)}{dt}+C_nr(t)\\[2ex]
-    &=E_0\frac{d^me(t)}{dt^m}+E_1\frac{d^{m-1}e(t)}{dt^{m-1}}+\cdots+E_{m-1}\frac{de(t)}{dt}+E_me(t)\\[2ex]
+    &C_0\frac{d^nr(t)}{dt^n}+C_1\frac{d^{n-1}r(t)}{dt^{n-1}}+\cdots+C_{n-1}\frac{dr(t)}{dt}+C_nr(t)\\
+    &=E_0\frac{d^me(t)}{dt^m}+E_1\frac{d^{m-1}e(t)}{dt^{m-1}}+\cdots+E_{m-1}\frac{de(t)}{dt}+E_me(t)
 \end{aligned}\tag{1}
 $$
 
@@ -28,12 +26,20 @@ $$
 
 - Homogeneous solution (natural response)
   1. **Characteristic equation**
-     $$C_0\alpha^n+C_1\alpha^{n-1}+\cdots+C_{n-1}\alpha+C_n=0\tag{3}$$
-  2. **Characteristic roots** $\;\alpha_1,\alpha_2,\cdots,\alpha_n\;$ satisfy tje characteristic equation
+
+$$
+C_0\alpha^n+C_1\alpha^{n-1}+\cdots+C_{n-1}\alpha+C_n=0\tag{3}
+$$
+
+  2. **Characteristic roots** $\quad \alpha_1,\alpha_2,\cdots,\alpha_n\quad$ satisfy tje characteristic equation
   ***
   (**the basic solution to characteristic solutions**)
   3. **Homogeneous solution**
-     $$\;r_h(t)=\sum_{i=1}^{n}{A_ie^{\alpha_it}}$$
+
+$$
+\quad r_h(t)=\sum_{i=1}^{n}{A_ie^{\alpha_it}}
+$$
+
      _If $\alpha_1$ is the k-th repeated roots, then there will be k number of $\alpha_1$:_$\sum_{i=1}^{k}{A_i t^{k-i}}e^{\alpha_1t}$
 - Particular solution (forced response)
   1. Table look-up
@@ -58,7 +64,7 @@ $$
 
 $$
 \begin{aligned}
-  v_c(0_-)=v_c(0_+),\;i_L(0_-)=i_L(0_+)
+  v_c(0_-)=v_c(0_+),\quad i_L(0_-)=i_L(0_+)
 \end{aligned}
 $$
 
@@ -78,10 +84,10 @@ $$
 
 $$
 \begin{aligned}
-  \text{Total Response }&=\\[2ex]
-  & = \text{Natural Response}+\text{Forced Response}\\[2ex]
-  & = \text{Zero-input Response}+\text{Zero-state Response}\\[2ex]
-  & = \text{Transient Response}+\text{Steady-state Response}\\[2ex]
+  \text{Total Response }&=\\
+  & = \text{Natural Response}+\text{Forced Response}\\
+  & = \text{Zero-input Response}+\text{Zero-state Response}\\
+  & = \text{Transient Response}+\text{Steady-state Response}
 \end{aligned}
 $$
 
@@ -101,9 +107,9 @@ $$
 
 $$
 \begin{aligned}
-r(t)=r_{zi}(t)+r_{zs}(t)&=\sum_{k=1}^{n}{A_{zik}e^{\alpha_kt}+\sum_{k=1}^n{A_{zsk}e^{\alpha_kt}+B(t)}}\\[2ex]
-&=\text{Zero-input Response}+\text{Zero-state Response}\\[2ex]
-&=\sum_{k=1}^{n}{A_{k}e^{\alpha_kt}}+B(t)\\[2ex]
+r(t)=r_{zi}(t)+r_{zs}(t)&=\sum_{k=1}^{n}{A_{zik}e^{\alpha_kt}+\sum_{k=1}^n{A_{zsk}e^{\alpha_kt}+B(t)}}\\
+&=\text{Zero-input Response}+\text{Zero-state Response}\\
+&=\sum_{k=1}^{n}{A_{k}e^{\alpha_kt}}+B(t)\\
 &=\text{Natural Response}+\text{Forced Response}
 \end{aligned}
 $$
@@ -112,7 +118,7 @@ $$
 
 $$
 \begin{aligned}
-&C_0\frac{\mathrm{d}^nr(t)}{\mathrm{d}t^n}+C_1\frac{\mathrm{d}^{n-1}r(t)}{\mathrm{d}t^{n-1}}+\cdots+C_{n-1}\frac{\mathrm{d}r(t)}{\mathrm{d}t}+C_nr(t)\\[2ex]
+&C_0\frac{\mathrm{d}^nr(t)}{\mathrm{d}t^n}+C_1\frac{\mathrm{d}^{n-1}r(t)}{\mathrm{d}t^{n-1}}+\cdots+C_{n-1}\frac{\mathrm{d}r(t)}{\mathrm{d}t}+C_nr(t)\\
 &= E_0\frac{\mathrm{d}^me(t)}{\mathrm{d}t^m}+E_1\frac{\mathrm{d}^{m-1}e(t)}{\mathrm{d}t^{m-1}}+\cdots+E_{m-1}\frac{\mathrm{d}e(t)}{\mathrm{d}t}+E_me(t)
 \end{aligned}\tag{1}
 $$
@@ -122,16 +128,16 @@ if $e(t)=\delta(t)$, then $r(t)=h(t)$
 $$
 \Rightarrow\qquad
 \begin{aligned}
-  &C_0h^{(n)}(t)+C_1h^{(n-1)}(t)+\cdots+C_{n-1}h^{(1)}(t)+C_nh(t)\\[2ex]
+  &C_0h^{(n)}(t)+C_1h^{(n-1)}(t)+\cdots+C_{n-1}h^{(1)}(t)+C_nh(t)\\
   &=E_0\delta^{(m)}(t)+E_1\delta^{(m-1)}(t)+\cdots+E_{m-1}\delta^{(1)}(t)+E_m\delta(t)
 \end{aligned}\tag{4}
 $$
 
 | Conditions |                             $h(t)$                              |
 | :--------: | :-------------------------------------------------------------: |
-|   $n>m$    |            $[\sum_{i=1}^{n}{A_ie^{\alpha_it}}]u(t)$             |
+|   $n\gt m$    |            $[\sum_{i=1}^{n}{A_ie^{\alpha_it}}]u(t)$             |
 |   $n=m$    |       $[\sum_{i=1}^{n}{A_ie^{\alpha_it}}]u(t)+B\delta(t)$       |
-|   $n<m$    | $[\sum_{i=1}^{n}{A_ie^{\alpha_it}}]u(t)+B\delta(t)+C\delta'(t)$ |
+|   $n\lt m$    | $[\sum_{i=1}^{n}{A_ie^{\alpha_it}}]u(t)+B\delta(t)+C\delta'(t)$ |
 
 ## 2.5 The Convolution Integral
 
@@ -168,20 +174,26 @@ $$
 
 $$
 \begin{aligned}
-&\text{differential}\\[2ex]
-y'(t)&=x(t)*h'(t)=x'(t)*h(t)\\[2ex]
-y^{(n)}(t)&=x(t)*h^{(n)}(t)=x^{(n)}(t)*h(t)\\[2ex]
-\end{aligned}\\[8ex]
+&\text{differential}\\
+y'(t)&=x(t)*h'(t)=x'(t)*h(t)\\
+y^{(n)}(t)&=x(t)*h^{(n)}(t)=x^{(n)}(t)*h(t)
+\end{aligned}\\
+$$
+
+$$
 \begin{aligned}
-&\text{integral}\\[2ex]
-y^{(-1)}(t)&=x(t)*h^{(-1)}(t)=x^{(-1)}(t)*h(t)\\[2ex]
-y^{(-m)}(t)&=x(t)*h^{(-m)}(t)=x^{(-m)}(t)*h(t)\\[2ex]
-\end{aligned}\\[8ex]
+&\text{integral}\\
+y^{(-1)}(t)&=x(t)*h^{(-1)}(t)=x^{(-1)}(t)*h(t)\\
+y^{(-m)}(t)&=x(t)*h^{(-m)}(t)=x^{(-m)}(t)*h(t)
+\end{aligned}\\
+$$
+
+$$
 \begin{aligned}
-&\text{generally}\\[2ex]
-y^{(n-m)}(t)&=x^{(n)}(t)*h^{(-m)}(t)=x^{(-m)}(t)*h^{(n)}(t)\\[2ex]
-&\text{specially, }n = 1\;m=1\\[2ex]
-y(t)&=x^{(-1)}(t)*h'(t)=x'(t)*h^{(-1)}(t)\\[2ex]
+&\text{generally}\\
+y^{(n-m)}(t)&=x^{(n)}(t)*h^{(-m)}(t)=x^{(-m)}(t)*h^{(n)}(t)\\
+&\text{specially, }n = 1\quad m=1\\
+y(t)&=x^{(-1)}(t)*h'(t)=x'(t)*h^{(-1)}(t)
 \end{aligned}
 $$
 
@@ -189,38 +201,41 @@ $$
 
 $$
 \begin{aligned}
-	&f(t)*\delta (t) =\int_{-\infty}^{\infty}{f(\tau)\delta(t-\tau)\mathrm{d}\tau}=\int_{-\infty}^{\infty}{f(t)\delta(\tau - t)\mathrm{d}\tau}=f(t)\\[2ex]
-	&f(t)*\delta(t-t_0)=f(t-t_0)\\[2ex]
-	&f(t-t_1)*\delta(t-t_2)=f(t-t_1-t_2)\\[2ex]
-	&f(t)*\delta'(t)=f'(t)\\[2ex]
-	&f(t)*u(t)=\int_{-\infty}^{t}{f(\lambda)\mathrm{d}\lambda}\\[2ex]
-	&f(t)*\delta^{(k)}(t)=f^{(k)}(t)\\[2ex]
-	&f(t)*\delta^{(k)}(t-t_0)=f^{(k)}(t-t_0)\\[2ex]
+	&f(t)*\delta (t) =\int_{-\infty}^{\infty}{f(\tau)\delta(t-\tau)\mathrm{d}\tau}=\int_{-\infty}^{\infty}{f(t)\delta(\tau - t)\mathrm{d}\tau}=f(t)\\
+	&f(t)*\delta(t-t_0)=f(t-t_0)\\
+	&f(t-t_1)*\delta(t-t_2)=f(t-t_1-t_2)\\
+	&f(t)*\delta'(t)=f'(t)\\
+	&f(t)*u(t)=\int_{-\infty}^{t}{f(\lambda)\mathrm{d}\lambda}\\
+	&f(t)*\delta^{(k)}(t)=f^{(k)}(t)\\
+	&f(t)*\delta^{(k)}(t-t_0)=f^{(k)}(t-t_0)
 \end{aligned}
 $$
 
 ## 2.7 System Properties
 
-### Output Function 
+### Output Function
 
 $$
-Output\;Signal = Input\;Signal * Impulse\;Signal
+Output\quad Signal = Input\quad Signal * Impulse\quad Signal
 $$
 
 ### Stability
 
 **Bounded Input Bounded Output (BIBO)**
 
-$$\int_{-\infty}^{\infty}{|h(t)|\mathrm{d}t}<\infty$$
+$$
+\int_{-\infty}^{\infty}{|h(t)|\mathrm{d}t}\lt \infty
+$$
 
 _Proof:_
 
 $$
 \begin{aligned}
-&y(t)=x(t)*h(t)=h(t)*x(t)\\[2ex]
-&\text{Let }|x(t)|\leq B\\[2ex]
-&|y(t)|=|h(t)*x(t)|=|\int_{-\infty}^{\infty}{h(\tau)\cdot x(t-\tau)\mathrm{d}\tau}|\\[2ex]
-&\leq \int_{-\infty}^{\infty}{|h(\tau)|\cdot |x(t-\tau)|\mathrm{d}\tau}\leq B\int_{-\infty}^{\infty}{|h(\tau)|\mathrm{d}\tau}\\[2ex]
-&\text{If }|y(t)|<\infty\text{, then }\int_{-\infty}^{\infty}{|h(\tau)|\mathrm{d}\tau}<\infty
+&y(t)=x(t)*h(t)=h(t)*x(t)\\
+&\text{Let }|x(t)|\leq B\\
+&|y(t)|=|h(t)*x(t)|=|\int_{-\infty}^{\infty}{h(\tau)\cdot x(t-\tau)\mathrm{d}\tau}|\\
+&\leq \int_{-\infty}^{\infty}{|h(\tau)|\cdot |x(t-\tau)|\mathrm{d}\tau}\leq B\int_{-\infty}^{\infty}{|h(\tau)|\mathrm{d}\tau}\\
+&\text{If }|y(t)|\lt \infty\text{, then }\int_{-\infty}^{\infty}{|h(\tau)|\mathrm{d}\tau}\lt \infty
 \end{aligned}
 $$
+
